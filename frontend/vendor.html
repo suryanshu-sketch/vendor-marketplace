@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vendor Marketplace — Power Rangers</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="stamp">🌾</span><span>Power Rangers<small>Farm-to-Vendor Ledger</small></span></div>
+      <nav class="topbar-nav" style="gap:16px;">
+        <span class="pill role-vendor" id="userPill">Vendor</span>
+        <div class="notif-bell" id="notifBell">
+          🔔<span class="notif-dot" id="notifDot" style="display:none;"></span>
+          <div class="notif-dropdown" id="notifDropdown"></div>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="logoutBtn">Log out</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="dash-layout">
+    <aside class="sidebar">
+      <span class="side-section-label">Vendor</span>
+      <a href="#" class="side-link active" data-view="market">🔍 Marketplace</a>
+      <a href="#" class="side-link" data-view="orders">📦 My Orders</a>
+      <a href="#" class="side-link" data-view="analytics">📈 Spending</a>
+    </aside>
+
+    <main class="dash-content">
+
+      <!-- MARKET -->
+      <section id="view-market">
+        <div class="dash-head">
+          <div><h1 id="welcomeHeading">Marketplace</h1><div class="sub">Fresh produce, straight from the farm.</div></div>
+        </div>
+        <div class="filter-bar">
+          <input type="text" id="searchInput" placeholder="Search produce or category...">
+          <input type="text" id="locationInput" placeholder="Location">
+          <select id="sortSelect">
+            <option value="newest">Newest first</option>
+            <option value="price_asc">Price: low to high</option>
+            <option value="price_desc">Price: high to low</option>
+          </select>
+          <button class="btn btn-ghost btn-sm" id="applyFilters">Filter</button>
+        </div>
+        <div class="grid grid-4" id="marketGrid"></div>
+      </section>
+
+      <!-- ORDERS -->
+      <section id="view-orders" style="display:none;">
+        <div class="dash-head">
+          <div><h1>My Orders</h1><div class="sub">Track every order you've placed.</div></div>
+        </div>
+        <div class="panel"><div id="ordersTable"></div></div>
+      </section>
+
+      <!-- ANALYTICS -->
+      <section id="view-analytics" style="display:none;">
+        <div class="dash-head">
+          <div><h1>Spending</h1><div class="sub">Where your produce budget is going.</div></div>
+        </div>
+        <div class="grid grid-4" style="margin-bottom:24px;">
+          <div class="stat-card"><div class="stat-label">Total orders</div><div class="stat-value" id="statOrders">–</div></div>
+          <div class="stat-card"><div class="stat-label">Total spend</div><div class="stat-value gold" id="statSpend">–</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Spend by farmer</h3></div>
+          <div id="spendBars"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Cart drawer -->
+<button class="cart-drawer-toggle" id="cartToggle">🧾 Cart <span class="cart-count" id="cartCount">0</span></button>
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>Your cart</h3>
+    <button class="modal-close" id="cartClose" style="position:static;">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot">
+    <div style="display:flex; justify-content:space-between; margin-bottom:14px; font-family:var(--font-mono); font-size:15px;">
+      <span>Total</span><strong id="cartTotal">₹0.00</strong>
+    </div>
+    <button class="btn btn-primary btn-block" id="checkoutBtn">Place order</button>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/vendor.js"></script>
+</body>
+</html>

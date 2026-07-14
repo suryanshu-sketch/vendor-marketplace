@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power Rangers — Farm to Vendor, Direct</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="stamp">🌾</span>
+        <span>Power Rangers<small>Farm-to-Vendor Ledger</small></span>
+      </div>
+      <nav class="topbar-nav">
+        <a href="#how">How it works</a>
+        <a href="#roles">For you</a>
+        <a href="#stack">Built on AWS</a>
+        <a class="navlink" data-open-auth="login" href="javascript:void(0)">Log in</a>
+        <button class="btn btn-primary btn-sm" data-open-auth="signup">Join the market</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="hero">
+      <div class="hero-inner">
+        <span class="hero-eyebrow">No middlemen · No markup · No guessing</span>
+        <h1>The produce ledger that connects <em>farmers</em> straight to <em>street&nbsp;food vendors.</em></h1>
+        <p>List what's ready to harvest, see who's buying nearby, and settle every order at a price both sides can see. Power Rangers runs the whole exchange — listings, orders, payments, and demand data — on one cloud platform.</p>
+        <div class="hero-actions">
+          <button class="btn btn-leaf" data-open-auth="signup" data-role="farmer">I'm a farmer — list my produce</button>
+          <button class="btn btn-outline-light" data-open-auth="signup" data-role="vendor">I'm a vendor — source produce</button>
+        </div>
+        <div class="ledger-strip">
+          <div class="ledger-item"><div class="num">0%</div><div class="label">commission during launch phase</div></div>
+          <div class="ledger-item"><div class="num">&lt;3s</div><div class="label">average listing-to-order response</div></div>
+          <div class="ledger-item"><div class="num">24/7</div><div class="label">order tracking &amp; alerts</div></div>
+          <div class="ledger-item"><div class="num">4</div><div class="label">languages supported at launch</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">The exchange, in three steps</span>
+            <h2>From crate to cart, transparently.</h2>
+          </div>
+          <p class="section-sub">Every listing, order, and price is visible to both sides — no hidden markup along the way.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="role-card">
+            <div class="icon">🧺</div>
+            <h3>1. Farmers list the harvest</h3>
+            <p>Upload what's ready — name, quantity, price per unit, and pickup location. Stock updates the moment something sells.</p>
+          </div>
+          <div class="role-card">
+            <div class="icon">🔍</div>
+            <h3>2. Vendors search &amp; order</h3>
+            <p>Filter by produce type, price range, or distance. Add to cart, checkout, and get a live order status.</p>
+          </div>
+          <div class="role-card">
+            <div class="icon">📊</div>
+            <h3>3. Both sides see the data</h3>
+            <p>Farmers track demand and sales trends. Vendors track spend and supplier reliability — every transaction logged.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="roles" style="background:var(--parchment-dim); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Pick your side of the ledger</span>
+            <h2>Built for two very different days.</h2>
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3 style="font-size:20px; margin-bottom:10px;">🌱 Farmers</h3>
+            <p class="section-sub" style="margin-bottom:18px;">List produce in minutes, manage stock as it moves, and see exactly what vendors want next.</p>
+            <ul style="display:flex; flex-direction:column; gap:8px; margin-bottom:20px; font-size:14px; color:var(--soil-soft);">
+              <li>✓ Real-time stock &amp; pricing control</li>
+              <li>✓ Incoming order dashboard</li>
+              <li>✓ Demand &amp; sales analytics</li>
+            </ul>
+            <button class="btn btn-leaf btn-block" data-open-auth="signup" data-role="farmer">Create a farmer account</button>
+          </div>
+          <div class="card">
+            <h3 style="font-size:20px; margin-bottom:10px;">🍲 Vendors</h3>
+            <p class="section-sub" style="margin-bottom:18px;">Search fresh produce by price and location, order in a few taps, and track every delivery.</p>
+            <ul style="display:flex; flex-direction:column; gap:8px; margin-bottom:20px; font-size:14px; color:var(--soil-soft);">
+              <li>✓ Search, filter, and compare farmers</li>
+              <li>✓ Cart checkout with order tracking</li>
+              <li>✓ Spend history by supplier</li>
+            </ul>
+            <button class="btn btn-primary btn-block" data-open-auth="signup" data-role="vendor">Create a vendor account</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="stack">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Under the hood</span>
+            <h2>A cloud architecture built to scale.</h2>
+          </div>
+          <p class="section-sub">Designed for AWS — Cognito for auth, API Gateway + Lambda for the backend, RDS/DynamoDB for data, S3 for media, and QuickSight for analytics.</p>
+        </div>
+        <div class="grid grid-4">
+          <div class="card"><strong>Authentication</strong><p class="section-sub" style="margin-top:6px;">Amazon Cognito, JWT sessions</p></div>
+          <div class="card"><strong>Backend</strong><p class="section-sub" style="margin-top:6px;">API Gateway + Lambda / Node.js</p></div>
+          <div class="card"><strong>Data</strong><p class="section-sub" style="margin-top:6px;">RDS (MySQL) + DynamoDB + S3</p></div>
+          <div class="card"><strong>Analytics</strong><p class="section-sub" style="margin-top:6px;">AWS QuickSight dashboards</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span class="stamp-mark">◆ POWER RANGERS</span> — Connecting Farmers &amp; Vendors · Cloud Architecture Design Project · VIT
+    </div>
+  </footer>
+</div>
+
+<!-- Auth Modal -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <button class="modal-close" id="authClose">✕</button>
+    <div class="tab-switch">
+      <button id="tabLogin" class="active">Log in</button>
+      <button id="tabSignup">Sign up</button>
+    </div>
+    <div id="authMsg" class="form-msg"></div>
+
+    <form id="loginForm">
+      <h3>Welcome back</h3>
+      <p class="modal-sub">Log in to your farmer or vendor account.</p>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" name="email" required placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" name="password" required placeholder="••••••••">
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Log in</button>
+    </form>
+
+    <form id="signupForm" style="display:none;">
+      <h3>Join the market</h3>
+      <p class="modal-sub">Set up your account in under a minute.</p>
+      <div class="field">
+        <label>I am a...</label>
+        <div class="role-toggle">
+          <label><input type="radio" name="role" value="farmer" checked><span>🌱 Farmer</span></label>
+          <label><input type="radio" name="role" value="vendor"><span>🍲 Vendor</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Full name</label>
+        <input type="text" name="fullName" required placeholder="Your name">
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" name="email" required placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" name="password" required minlength="6" placeholder="At least 6 characters">
+      </div>
+      <div class="field">
+        <label>Location</label>
+        <input type="text" name="location" placeholder="City / area">
+      </div>
+      <button class="btn btn-leaf btn-block" type="submit">Create account</button>
+    </form>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script>
+  // Redirect signed-in users straight to their dashboard
+  (function () {
+    const user = getUser();
+    if (user && getToken()) {
+      window.location.href = user.role === 'farmer' ? 'farmer.html' : 'vendor.html';
+    }
+  })();
+  initAuthModal();
+</script>
+</body>
+</html>

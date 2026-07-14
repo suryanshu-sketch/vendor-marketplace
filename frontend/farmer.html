@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farmer Dashboard — Power Rangers</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="stamp">🌾</span><span>Power Rangers<small>Farm-to-Vendor Ledger</small></span></div>
+      <nav class="topbar-nav" style="gap:16px;">
+        <span class="pill role-farmer" id="userPill">Farmer</span>
+        <div class="notif-bell" id="notifBell">
+          🔔<span class="notif-dot" id="notifDot" style="display:none;"></span>
+          <div class="notif-dropdown" id="notifDropdown"></div>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="logoutBtn">Log out</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="dash-layout">
+    <aside class="sidebar">
+      <span class="side-section-label">Farmer</span>
+      <a href="#" class="side-link active" data-view="overview">📊 Overview</a>
+      <a href="#" class="side-link" data-view="listings">🧺 My Listings</a>
+      <a href="#" class="side-link" data-view="orders">📦 Orders</a>
+      <a href="#" class="side-link" data-view="analytics">📈 Analytics</a>
+    </aside>
+
+    <main class="dash-content">
+
+      <!-- OVERVIEW -->
+      <section id="view-overview">
+        <div class="dash-head">
+          <div>
+            <h1 id="welcomeHeading">Welcome back</h1>
+            <div class="sub">Here's how your stall is doing today.</div>
+          </div>
+          <button class="btn btn-leaf" data-view-jump="listings">+ Add a listing</button>
+        </div>
+        <div class="grid grid-4" style="margin-bottom:24px;">
+          <div class="stat-card"><div class="stat-label">Active listings</div><div class="stat-value" id="statListings">–</div></div>
+          <div class="stat-card"><div class="stat-label">Low stock</div><div class="stat-value" id="statLowStock">–</div></div>
+          <div class="stat-card"><div class="stat-label">Total orders</div><div class="stat-value" id="statOrders">–</div></div>
+          <div class="stat-card"><div class="stat-label">Total revenue</div><div class="stat-value gold" id="statRevenue">–</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Recent orders</h3></div>
+          <div id="recentOrdersTable"></div>
+        </div>
+      </section>
+
+      <!-- LISTINGS -->
+      <section id="view-listings" style="display:none;">
+        <div class="dash-head">
+          <div><h1>My Listings</h1><div class="sub">Add produce, update stock, and manage prices.</div></div>
+          <button class="btn btn-leaf" id="openAddProduct">+ Add produce</button>
+        </div>
+        <div class="grid grid-4" id="productGrid"></div>
+      </section>
+
+      <!-- ORDERS -->
+      <section id="view-orders" style="display:none;">
+        <div class="dash-head">
+          <div><h1>Orders</h1><div class="sub">Accept, ship, and complete vendor orders.</div></div>
+        </div>
+        <div class="panel">
+          <div id="ordersTable"></div>
+        </div>
+      </section>
+
+      <!-- ANALYTICS -->
+      <section id="view-analytics" style="display:none;">
+        <div class="dash-head">
+          <div><h1>Analytics</h1><div class="sub">Demand and order status at a glance.</div></div>
+        </div>
+        <div class="grid grid-2">
+          <div class="panel">
+            <div class="panel-head"><h3>Demand by product</h3></div>
+            <div id="demandBars"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Orders by status</h3></div>
+            <div id="statusBars"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Add/Edit product modal -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal">
+    <button class="modal-close" id="productModalClose">✕</button>
+    <h3 id="productModalTitle">Add produce</h3>
+    <p class="modal-sub">List what's ready to sell.</p>
+    <div id="productMsg" class="form-msg"></div>
+    <form id="productForm">
+      <input type="hidden" name="id">
+      <div class="field">
+        <label>Product name</label>
+        <input type="text" name="name" required placeholder="e.g. Organic Tomatoes">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Category</label>
+          <select name="category">
+            <option>Vegetables</option>
+            <option>Fruits</option>
+            <option>Grains</option>
+            <option>Dairy &amp; Eggs</option>
+            <option>Herbs &amp; Spices</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Icon</label>
+          <select name="imageEmoji">
+            <option value="🍅">🍅 Tomato</option>
+            <option value="🍎">🍎 Apple</option>
+            <option value="🥚">🥚 Eggs</option>
+            <option value="🍞">🍞 Bread</option>
+            <option value="🌽">🌽 Corn</option>
+            <option value="🥔">🥔 Potato</option>
+            <option value="🥬">🥬 Greens</option>
+            <option value="🌾">🌾 Grain</option>
+            <option value="🥛">🥛 Dairy</option>
+            <option value="🌶️">🌶️ Spice</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Price</label>
+          <input type="number" step="0.01" name="price" required placeholder="0.00">
+        </div>
+        <div class="field">
+          <label>Unit</label>
+          <select name="unit">
+            <option value="kg">kg</option>
+            <option value="dozen">dozen</option>
+            <option value="litre">litre</option>
+            <option value="unit">unit</option>
+            <option value="bunch">bunch</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Quantity in stock</label>
+          <input type="number" name="quantity" required placeholder="0">
+        </div>
+        <div class="field">
+          <label>Pickup location</label>
+          <input type="text" name="location" placeholder="e.g. Sector 12 Farm">
+        </div>
+      </div>
+      <button class="btn btn-leaf btn-block" type="submit" id="productSubmitBtn">Add listing</button>
+    </form>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/farmer.js"></script>
+</body>
+</html>
